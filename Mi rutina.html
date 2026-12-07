@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi rutina</title>
+<style>
+:root{--bg:#0e0f11;--card:#17191c;--line:#272a2f;--tx:#ececec;--mut:#8a8f98;--ac:#c6f24e;--on:#0e0f11;--dan:#ff7b7b;--amb:#ffc857;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:80px}
+main{max-width:520px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:0;letter-spacing:-.5px}
+h2{font-size:15px;margin:0 0 10px}
+.m{color:var(--mut);font-size:13px;margin:2px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.empty{text-align:center;color:var(--mut);padding:28px 14px}
+.note{color:var(--mut);font-size:14px;border-left:3px solid var(--ac)}
+.dn{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dn>div{text-align:center;flex:1}
+button{font:inherit;color:var(--tx);background:none;border:0;cursor:pointer}
+.dn button{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:22px}
+.eh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tg{color:var(--ac);font-size:13px;font-weight:600;white-space:nowrap}
+.set{display:flex;align-items:center;gap:8px;margin:6px 0}
+.n{width:20px;color:var(--mut);font-size:13px;text-align:center}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;width:100%}
+.set input{text-align:center;width:72px;flex:1}
+input:focus,select:focus{outline:2px solid var(--ac);outline-offset:-1px}
+.x{color:var(--mut);width:36px;height:36px;font-size:15px;flex:none}
+.add{width:100%;margin-top:8px;padding:10px;border:1px dashed var(--line);border-radius:10px;color:var(--ac)}
+.pill{background:var(--ac);color:var(--on);border-radius:10px;padding:10px 14px;font-weight:600;white-space:nowrap}
+.row{display:flex;gap:8px;margin-top:8px}
+.pe{display:flex;gap:8px;align-items:center;margin:6px 0}
+.pb{border-top:1px solid var(--line);margin-top:10px;padding-top:4px}
+.pn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.pn button{padding:8px 2px;font-size:12px;border:1px solid var(--line);border-radius:10px;color:var(--mut)}
+.pn button.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+.pn button.on.d{background:var(--dan);border-color:var(--dan)}
+.pn button.on.o{background:var(--card);color:var(--tx);border-color:var(--mut)}
+.wr{color:var(--dan);font-size:13px;margin:8px 0 0}
+.ck{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:15px}
+.ck input{width:20px;height:20px;padding:0;accent-color:var(--ac);flex:none}
+.ck.w{color:var(--amb)}
+.seg{display:flex;gap:6px;margin:10px 0}
+.seg button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);color:var(--mut)}
+.seg button.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stats div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+.stats b{display:block;font-size:18px}
+.ch{width:100%;height:auto;margin-top:10px}
+.g{stroke:var(--line);stroke-width:1}
+.t{fill:var(--mut);font-size:10px}
+.ln{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.dt{fill:var(--ac)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;padding:14px 4px;color:var(--mut);font-size:14px}
+nav button.on{color:var(--ac);font-weight:600}
+textarea{font:12px/1.4 ui-monospace,Menlo,monospace}
+#tm{display:none;position:fixed;left:12px;right:12px;bottom:calc(58px + env(safe-area-inset-bottom,0px));max-width:496px;margin:0 auto;background:var(--card);border:1px solid var(--ac);border-radius:14px;padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;z-index:5}
+#tm b{font-size:22px;font-variant-numeric:tabular-nums}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 8px;text-align:center}
+.cd{aspect-ratio:1;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;padding:0}
+.cd.t{background:var(--ac);color:var(--on);font-weight:600;border-color:var(--ac)}
+.cd.td{outline:2px solid var(--tx)}
+.cd.p{box-shadow:inset 0 -4px 0 var(--amb)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="tm"></div>
+<nav>
+  <button data-a="tab" data-t="hoy">Hoy</button>
+  <button data-a="tab" data-t="plan">Plan</button>
+  <button data-a="tab" data-t="prog">Progreso</button>
+  <button data-a="tab" data-t="aj">Ajustes</button>
+</nav>
+<script>
+const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
+const PL=["Sin dolor","Molestia","Dolor","Omití"];
+const KEY="rutina-tracker-v2";
+const uid=()=>Math.random().toString(36).slice(2,8);
+const mk=(name,tgt,type,note)=>({id:uid(),name,tgt,type,note:note||""});
+const seed=()=>DAYS.map(()=>({title:"",note:"",ex:[]}));
+let S={plan:seed(),logs:{},habits:{},alerts:{},habitList:[],body:{},cfg:{pain:false}};
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&p.plan&&p.logs)S=Object.assign(S,p)}}catch(e){}
+S.cfg=Object.assign({pain:false,auto:false,rest:60},S.cfg);S.body=S.body||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)?0:n};
+const rd=v=>Math.round(v*10)/10;
+const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const sd=s=>new Date(s+"T00:00").toLocaleDateString("es",{day:"numeric",month:"short"});
+const tg=e=>{const m=(e.tgt||"").match(/[×x]\s*(\d+)/i);return m?m[1]:""};
+let tab="hoy",cur=new Date(),sel="",metric="t";
+const curEx=id=>S.plan[(cur.getDay()+6)%7].ex.find(z=>z.id===id);
+function getL(ex,ds){const l=S.logs[ds]=S.logs[ds]||{};return l[ex.id]=l[ex.id]||{name:ex.name,type:ex.type,sets:[],pain:null}}
+function prune(ds,id){const l=S.logs[ds];if(!l)return;const v=l[id];if(v&&!v.sets.length&&v.pain==null)delete l[id];if(!Object.keys(l).length)delete S.logs[ds]}
+
+function hist(name){
+  const k=name.trim().toLowerCase(),o=[];
+  for(const d of Object.keys(S.logs).sort())for(const v of Object.values(S.logs[d]))if((v.name||"").trim().toLowerCase()===k){
+    const ss=v.sets.map(s=>({r:num(s.reps),k:num(s.kg)})).filter(s=>s.r>0||s.k>0);
+    const p=v.pain==null?null:v.pain;
+    if(ss.length||p!=null)o.push({d,ss,pain:p,ty:v.type||"rep"});
+  }
+  return o;
+}
+
+function viewHoy(){
+  const ds=dstr(cur),wd=(cur.getDay()+6)%7,day=S.plan[wd],log=S.logs[ds]||{};
+  const isToday=ds===dstr(new Date());
+  let h=`<div class="dn"><button data-a="prev" aria-label="Día anterior">‹</button><div><h1>${DAYS[wd]}</h1><p class="m">${cur.toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"})}${day.title?" · "+esc(day.title):""}</p>${isToday?"":`<button data-a="today" style="color:var(--ac);font-size:13px;padding:4px">Ir a hoy</button>`}</div><button data-a="next" aria-label="Día siguiente">›</button></div>`;
+  if(S.cfg.pain)h+=`<p class="m" style="text-align:center;margin-top:10px">Si algo duele, omítelo. No subas repeticiones para superar una molestia.</p>`;
+  if(day.note)h+=`<div class="card note">${esc(day.note)}</div>`;
+  h+=`<p class="m" style="margin:12px 0 0">Temporizador de descanso</p><div class="seg" style="margin-top:6px">${[30,60,90,120,180].map(x=>`<button data-a="tstart" data-s="${x}">${x<120?x+" s":x/60+" min"}</button>`).join("")}</div>`;
+  if(!day.ex.length&&!day.note)h+=`<div class="card empty">Sin ejercicios. Agrégalos en la pestaña Plan.</div>`;
+  day.ex.forEach(e=>{
+    const l=log[e.id]||{sets:[],pain:null},u=e.type==="seg"?"s":"reps";
+    const hp=hist(e.name).filter(x=>x.d<ds&&x.ss.length),pr=isPR(e,hp,l),last=hp[hp.length-1];
+    const lt=last?"Última: "+last.ss.map(s=>rd(s.r)).join(" / ")+" "+u+(e.type==="kg"?" @ "+rd(Math.max(...last.ss.map(s=>s.k)))+" kg":""):"";
+    h+=`<div class="card"><div class="eh"><b>${esc(e.name)}</b><span class="tg">${pr?"🏆 Récord · ":""}${esc(e.tgt)}</span></div>`;
+    if(e.note)h+=`<p class="m">${esc(e.note)}</p>`;
+    if(lt)h+=`<p class="m">${lt}</p>`;
+    l.sets.forEach((s,i)=>{
+      h+=`<div class="set"><span class="n">${i+1}</span><input inputmode="numeric" placeholder="${u}" value="${esc(s.reps)}" data-f="reps" data-e="${e.id}" data-i="${i}">`;
+      if(e.type==="kg")h+=`<span class="m">×</span><input inputmode="decimal" placeholder="kg" value="${esc(s.kg)}" data-f="kg" data-e="${e.id}" data-i="${i}">`;
+      h+=`<button class="x" data-a="delset" data-e="${e.id}" data-i="${i}" aria-label="Quitar serie">✕</button></div>`;
+    });
+    h+=`<button class="add" data-a="addset" data-e="${e.id}">+ Serie</button>`;if(S.cfg.pain){h+=`<div class="pn">`;
+    PL.forEach((t,v)=>{h+=`<button data-a="pain" data-e="${e.id}" data-v="${v}" class="${l.pain===v?"on":""}${v===2?" d":""}${v===3?" o":""}">${t}</button>`});
+    h+=`</div>`;
+    if(l.pain===2)h+=`<p class="wr">Detén este ejercicio y coméntalo con el profesional que te evalúa.</p>`;}
+    h+=`</div>`;
+  });
+  const hs=S.habits[ds]||[];
+  if(S.habitList.length||S.cfg.pain)h+=`<div class="card"><h2>Hábitos de hoy</h2>`+S.habitList.map((t,i)=>`<label class="ck"><input type="checkbox" data-f="hab" data-i="${i}"${hs.includes(i)?" checked":""}>${esc(t)}</label>`).join("")+(S.cfg.pain?`<label class="ck w"><input type="checkbox" data-f="alert"${S.alerts[ds]?" checked":""}>Hormigueo, pérdida de sensibilidad o debilidad</label>`:"")+`</div>`;
+  return h;
+}
+
+function viewPlan(){
+  let h=`<h1>Plan semanal</h1><p class="m">Define tu semana: ejercicios, metas y tipo de métrica. Tus datos se guardan en este navegador.</p>`;
+  S.plan.forEach((d,i)=>{
+    h+=`<div class="card"><h2>${DAYS[i]}</h2><input placeholder="Enfoque (ej. Piernas)" value="${esc(d.title)}" data-f="title" data-d="${i}"><div class="pe"><input placeholder="Nota del día (opcional)" value="${esc(d.note)}" data-f="dnote" data-d="${i}"></div>`;
+    d.ex.forEach(e=>{
+      h+=`<div class="pb"><div class="pe"><input value="${esc(e.name)}" data-f="exname" data-d="${i}" data-e="${e.id}"><button class="x" data-a="delex" data-d="${i}" data-e="${e.id}" aria-label="Quitar ejercicio">✕</button></div><div class="pe"><input style="width:100px;flex:none" placeholder="2 × 8" value="${esc(e.tgt)}" data-f="tgt" data-d="${i}" data-e="${e.id}"><select data-f="type" data-d="${i}" data-e="${e.id}"><option value="rep"${e.type==="rep"?" selected":""}>Solo repeticiones</option><option value="kg"${e.type==="kg"?" selected":""}>Reps + peso</option><option value="seg"${e.type==="seg"?" selected":""}>Segundos (isométrico)</option></select></div><input placeholder="Nota (ej. solo si es indoloro)" value="${esc(e.note)}" data-f="enote" data-d="${i}" data-e="${e.id}"></div>`;
+    });
+    h+=`<div class="row"><input id="nx${i}" class="newex" data-d="${i}" placeholder="Nuevo ejercicio"><button class="pill" data-a="addex" data-d="${i}">Añadir</button></div></div>`;
+  });
+  return h;
+}
+
+function chart(pts){
+  const W=320,H=180,L=38,R=10,T=12,B=26;
+  const vs=pts.map(p=>p.v);let lo=Math.min(...vs),hi=Math.max(...vs);
+  if(lo===hi){lo=Math.max(0,lo-1);hi=hi+1}
+  const xs=i=>pts.length===1?(L+W-R)/2:L+i*(W-L-R)/(pts.length-1);
+  const ys=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const line=pts.map((p,i)=>xs(i)+","+ys(p.v)).join(" ");
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de progreso"><line class="g" x1="${L}" x2="${W-R}" y1="${ys(hi)}" y2="${ys(hi)}"/><line class="g" x1="${L}" x2="${W-R}" y1="${ys(lo)}" y2="${ys(lo)}"/><text class="t" x="${L-6}" y="${ys(hi)+4}" text-anchor="end">${rd(hi)}</text><text class="t" x="${L-6}" y="${ys(lo)+4}" text-anchor="end">${rd(lo)}</text><polyline class="ln" points="${line}"/>${pts.map((p,i)=>`<circle class="dt" cx="${xs(i)}" cy="${ys(p.v)}" r="3.5"/>`).join("")}<text class="t" x="${L}" y="${H-6}">${sd(pts[0].d)}</text><text class="t" x="${W-R}" y="${H-6}" text-anchor="end">${sd(pts[pts.length-1].d)}</text></svg>`;
+}
+
+function viewEj(){
+  const names={};
+  for(const d of Object.keys(S.logs))for(const v of Object.values(S.logs[d])){
+    if(v.name&&(v.pain!=null||v.sets.some(s=>num(s.reps)>0||num(s.kg)>0)))names[v.name.trim().toLowerCase()]=v.name.trim();
+  }
+  const keys=Object.keys(names).sort();
+  const f=new Date();f.setDate(f.getDate()-13);const fs=dstr(f);
+  const al=Object.keys(S.alerts).filter(d=>S.alerts[d]&&d>=fs).length;
+  const mo=Object.keys(S.logs).filter(d=>d>=fs&&Object.values(S.logs[d]).some(v=>v.pain===1||v.pain===2)).length;
+  const tr=Object.keys(S.logs).filter(d=>d>=fs&&Object.values(S.logs[d]).some(v=>v.sets.length)).length;
+  let h=`<h1>Progreso</h1><p class="m">Últimos 14 días: ${tr} ${tr===1?"día entrenado":"días entrenados"}${S.cfg.pain?` · ${mo} con molestia o dolor · ${al} con hormigueo o debilidad`:""}</p>`;
+  if(al&&S.cfg.pain)h+=`<div class="card note">Registraste hormigueo, pérdida de sensibilidad o debilidad. Comunícalo al profesional que te evalúe.</div>`;
+  if(!keys.length)return h+`<div class="card empty">Registra series en la pestaña Hoy y aquí verás tu evolución.</div>`;
+  if(!keys.includes(sel))sel=keys[0];
+  const H=hist(names[sel]),ty=H.length?H[H.length-1].ty:"rep";
+  const av=(ty==="kg"?["w","t"]:["t"]).concat(S.cfg.pain?["p"]:[]);
+  if(!av.includes(metric))metric=av[0];
+  const lb={w:"Peso máx",t:ty==="seg"?"Segundos":"Reps",p:"Molestia"};
+  const data=metric==="p"?H.filter(x=>x.pain!=null&&x.pain<3).map(x=>({d:x.d,v:x.pain})):H.filter(x=>x.ss.length).map(x=>({d:x.d,v:metric==="w"?Math.max(...x.ss.map(s=>s.k)):x.ss.reduce((a,s)=>a+s.r,0)}));
+  h+=`<div class="card"><select data-f="sel">${keys.map(k=>`<option value="${esc(k)}"${k===sel?" selected":""}>${esc(names[k])}</option>`).join("")}</select><div class="seg">${av.map(m=>`<button data-a="metric" data-m="${m}" class="${metric===m?"on":""}">${lb[m]}</button>`).join("")}</div>`;
+  if(data.length){
+    const v=data.map(p=>p.v),a=v[0],z=v[v.length-1],u=metric==="w"?" kg":"";
+    const st=metric==="p"?[[Math.max(...v),"Máx (0–2)"],[z,"Última"],[v.length,"Registros"]]:[[rd(Math.max(...v))+u,"Mejor"],[rd(z)+u,"Última"],[(z-a>=0?"+":"")+rd(z-a)+u,"Cambio"]];
+    h+=chart(data)+`<div class="stats">${st.map(s=>`<div><b>${s[0]}</b><span class="m">${s[1]}</span></div>`).join("")}</div>`;
+    if(metric==="p")h+=`<p class="m">0 = sin dolor · 1 = molestia · 2 = dolor</p>`;
+  }else h+=`<p class="m">Sin datos todavía.</p>`;
+  h+=recs(H,ty);
+  return h+`</div>`;
+}
+
+let io="",msg="",pend=false;
+function doImport(){
+  let d;try{d=JSON.parse(io)}catch(e){return "El texto no es un JSON válido."}
+  if(!d||!Array.isArray(d.plan)||d.plan.length!==7)return "El plan debe tener 7 días (lunes a domingo).";
+  if(!pend){pend=true;return "Esto reemplaza tu plan actual. Pulsa Importar otra vez para confirmar."}
+  try{
+    S.plan=d.plan.map(x=>{x=x||{};return{title:String(x.title||""),note:String(x.note||""),ex:(Array.isArray(x.ex)?x.ex:[]).map(e=>({id:e.id||uid(),name:String(e.name||"Ejercicio"),tgt:String(e.tgt||""),type:["kg","seg"].includes(e.type)?e.type:"rep",note:String(e.note||"")}))}});
+    if(d.cfg)S.cfg={...S.cfg,pain:!!d.cfg.pain,auto:!!d.cfg.auto,rest:num(d.cfg.rest)||S.cfg.rest};
+    if(Array.isArray(d.habitList))S.habitList=d.habitList.map(String);
+    if(d.logs&&typeof d.logs==="object"){S.logs=d.logs;S.habits=d.habits||{};S.alerts=d.alerts||{}}
+    if(d.body&&typeof d.body==="object")S.body=d.body;
+  }catch(e){return "La estructura del JSON no es válida."}
+  pend=false;save();return "Importado correctamente.";
+}
+function viewAj(){
+  let h=`<h1>Ajustes</h1><div class="card"><h2>Seguimiento</h2><label class="ck"><input type="checkbox" data-f="cfgpain"${S.cfg.pain?" checked":""}>Registrar dolor o molestia por ejercicio</label><p class="m">Añade los botones Sin dolor / Molestia / Dolor / Omití, la casilla de síntomas y su gráfico.</p></div>`;
+  h+=`<div class="card"><h2>Descanso</h2><label class="ck"><input type="checkbox" data-f="cfgauto"${S.cfg.auto?" checked":""}>Iniciar el temporizador al añadir una serie</label><div class="pe"><span class="m" style="flex:1">Segundos de descanso</span><input style="width:90px;flex:none" inputmode="numeric" data-f="cfgrest" value="${S.cfg.rest}"></div></div>`;
+  h+=`<div class="card"><h2>Hábitos diarios</h2><p class="m">Checklist opcional que marcas cada día en Hoy.</p>`+S.habitList.map((t,i)=>`<div class="pe"><span style="flex:1">${esc(t)}</span><button class="x" data-a="delhab" data-i="${i}" aria-label="Quitar hábito">✕</button></div>`).join("")+`<div class="row"><input id="nh" placeholder="Nuevo hábito"><button class="pill" data-a="addhab">Añadir</button></div></div>`;
+  h+=`<div class="card"><h2>Respaldo e importación</h2><div class="seg"><button data-a="expplan">Exportar plan</button><button data-a="expall">Exportar todo</button></div><textarea id="io" data-f="io" rows="9" spellcheck="false" placeholder="Aquí aparece el JSON al exportar. Pega uno para importarlo.">${esc(io)}</textarea><div class="seg"><button data-a="copy">Copiar</button><button data-a="imp" class="on">Importar</button></div><p class="m">${esc(msg)}</p></div>`;
+  return h;
+}
+let ps="ej",bm="w",bd=dstr(new Date()),cm=new Date(),tEnd=0,tInt=null,ac=null;
+cm.setDate(1);
+const best=(e,ss)=>ss.reduce((a,s)=>Math.max(a,e.type==="kg"?s.k:s.r),0);
+function isPR(e,hp,l){if(!hp.length)return false;const pb=Math.max(...hp.map(x=>best(e,x.ss))),tb=best(e,l.sets.map(s=>({r:num(s.reps),k:num(s.kg)})));return pb>0&&tb>pb}
+function recs(H,ty){
+  const A=H.filter(x=>x.ss.length);if(!A.length)return"";let c,nt="";
+  if(ty==="kg"){
+    const w=Math.max(...A.map(x=>Math.max(...x.ss.map(s=>s.k)))),e=Math.max(...A.map(x=>Math.max(...x.ss.map(s=>s.k>0?s.k*(1+s.r/30):0)))),v=Math.max(...A.map(x=>x.ss.reduce((a,s)=>a+s.r*s.k,0)));
+    c=[[rd(w)+" kg","Peso máx"],[rd(e)+" kg","1RM est."],[rd(v)+" kg","Mejor volumen"]];nt=`<p class="m">1RM estimado con la fórmula de Epley: solo una referencia, no hace falta probarlo.</p>`;
+  }else{
+    const u=ty==="seg"?" s":"";
+    c=[[rd(Math.max(...A.map(x=>Math.max(...x.ss.map(s=>s.r)))))+u,"Mejor serie"],[rd(Math.max(...A.map(x=>x.ss.reduce((a,s)=>a+s.r,0))))+u,"Mejor total"],[A.length,"Sesiones"]];
+  }
+  return `<h2 style="margin-top:16px">🏆 Récords</h2><div class="stats">${c.map(s=>`<div><b>${s[0]}</b><span class="m">${s[1]}</span></div>`).join("")}</div>`+nt;
+}
+function tick(){
+  const el=$("tm"),t=$("tt");if(!tEnd)return;
+  const r=Math.ceil((tEnd-Date.now())/1000);
+  if(r<=0){clearInterval(tInt);tEnd=0;el.innerHTML=`<b>¡Descanso terminado!</b><button class="pill" data-a="tstop">OK</button>`;
+    try{const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(ac.currentTime+.5)}catch(e){}
+    try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}return}
+  if(t)t.textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");
+}
+function tStart(sec){
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  tEnd=Date.now()+sec*1000;const el=$("tm");
+  el.innerHTML=`<b id="tt"></b><button data-a="tadd">+15 s</button><button class="pill" data-a="tstop">Detener</button>`;el.style.display="flex";
+  clearInterval(tInt);tInt=setInterval(tick,250);tick();
+}
+function tStop(){tEnd=0;clearInterval(tInt);$("tm").style.display="none"}
+function viewCal(){
+  const y=cm.getFullYear(),m=cm.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),td=dstr(new Date());
+  let tr=0,cells="";
+  for(let i=0;i<first;i++)cells+="<span></span>";
+  for(let d=1;d<=n;d++){
+    const ds=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"),L=S.logs[ds]||{},t=Object.values(L).some(v=>v.sets.length),p=S.cfg.pain&&Object.values(L).some(v=>v.pain===1||v.pain===2);
+    if(t)tr++;
+    cells+=`<button class="cd${t?" t":""}${p?" p":""}${ds===td?" td":""}" data-a="goday" data-d="${ds}">${d}</button>`;
+  }
+  return `<div class="dn"><button data-a="cprev" aria-label="Mes anterior">‹</button><div><b>${cm.toLocaleDateString("es",{month:"long",year:"numeric"})}</b><p class="m">${tr} ${tr===1?"día entrenado":"días entrenados"}</p></div><button data-a="cnext" aria-label="Mes siguiente">›</button></div><div class="cg">${["L","M","X","J","V","S","D"].map(x=>`<span class="m">${x}</span>`).join("")}${cells}</div><p class="m">Verde: entrenaste. Toca un día para abrirlo.${S.cfg.pain?" Línea ámbar: molestia o dolor.":""}</p>`;
+}
+function viewBody(){
+  const ks=Object.keys(S.body).sort(),cb=S.body[bd]||{};
+  let h=`<div class="card"><h2>Registrar medidas</h2><input type="date" data-f="bdt" value="${bd}"><div class="row"><input id="bw" inputmode="decimal" placeholder="Peso (kg)" value="${esc(cb.w)}"><input id="bf" inputmode="decimal" placeholder="Grasa (%)" value="${esc(cb.f)}"></div><button class="add" data-a="bsave">Guardar</button></div>`;
+  const pts=ks.filter(d=>num(S.body[d][bm])>0).map(d=>({d,v:num(S.body[d][bm])}));
+  h+=`<div class="card"><div class="seg"><button data-a="bm" data-m="w" class="${bm==="w"?"on":""}">Peso</button><button data-a="bm" data-m="f" class="${bm==="f"?"on":""}">Grasa %</button></div>`;
+  if(pts.length){const u=bm==="w"?" kg":" %",z=pts[pts.length-1].v,a=pts[0].v;h+=chart(pts)+`<div class="stats"><div><b>${rd(z)+u}</b><span class="m">Actual</span></div><div><b>${(z-a>=0?"+":"")+rd(z-a)+u}</b><span class="m">Cambio</span></div><div><b>${pts.length}</b><span class="m">Registros</span></div></div>`}
+  else h+=`<p class="m">Sin registros de esta medida.</p>`;
+  h+=`</div>`;
+  if(ks.length)h+=`<div class="card"><h2>Historial</h2>`+ks.slice().reverse().slice(0,10).map(d=>`<div class="pe"><span style="flex:1">${sd(d)}</span><span class="m">${S.body[d].w?rd(num(S.body[d].w))+" kg":"—"} · ${S.body[d].f?rd(num(S.body[d].f))+" %":"—"}</span><button class="x" data-a="bdel" data-d="${d}" aria-label="Borrar registro">✕</button></div>`).join("")+`</div>`;
+  return h;
+}
+function viewProg(){
+  const T=[["ej","Ejercicios"],["cal","Calendario"],["cu","Cuerpo"]];
+  return `<div class="seg" style="margin-top:0">${T.map(t=>`<button data-a="ps" data-p="${t[0]}" class="${ps===t[0]?"on":""}">${t[1]}</button>`).join("")}</div>`+(ps==="cal"?viewCal():ps==="cu"?viewBody():viewEj());
+}
+function render(){
+  $("app").innerHTML=tab==="hoy"?viewHoy():tab==="plan"?viewPlan():tab==="aj"?viewAj():viewProg();
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+}
+function addEx(d){
+  const n=$("nx"+d).value.trim();if(!n)return;
+  S.plan[d].ex.push(mk(n,"","rep"));save();render();
+}
+
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-a]");if(!b)return;
+  const a=b.dataset.a,ds=dstr(cur);
+  if(a==="tab"){tab=b.dataset.t;window.scrollTo(0,0)}
+  else if(a==="prev")cur.setDate(cur.getDate()-1);
+  else if(a==="next")cur.setDate(cur.getDate()+1);
+  else if(a==="today")cur=new Date();
+  else if(a==="metric")metric=b.dataset.m;
+  else if(a==="addset"){
+    const ex=curEx(b.dataset.e);if(!ex)return;
+    const l=getL(ex,ds);let p={reps:tg(ex),kg:""};
+    if(l.sets.length)p={...l.sets[l.sets.length-1]};
+    else{const h=hist(ex.name).filter(x=>x.d<ds&&x.ss.length).pop();if(h){const s=h.ss[h.ss.length-1];p={reps:String(s.r),kg:ex.type==="kg"?String(s.k):""}}}
+    l.sets.push(p);save();if(S.cfg.auto)tStart(S.cfg.rest);
+  }
+  else if(a==="delset"){
+    const l=(S.logs[ds]||{})[b.dataset.e];if(!l)return;
+    l.sets.splice(+b.dataset.i,1);prune(ds,b.dataset.e);save();
+  }
+  else if(a==="pain"){
+    const ex=curEx(b.dataset.e);if(!ex)return;
+    const l=getL(ex,ds),v=+b.dataset.v;l.pain=l.pain===v?null:v;prune(ds,ex.id);save();
+  }
+  else if(a==="tstart")tStart(+b.dataset.s);
+  else if(a==="tadd"){if(tEnd)tEnd+=15000}
+  else if(a==="tstop")tStop();
+  else if(a==="ps")ps=b.dataset.p;
+  else if(a==="cprev")cm.setMonth(cm.getMonth()-1);
+  else if(a==="cnext")cm.setMonth(cm.getMonth()+1);
+  else if(a==="goday"){cur=new Date(b.dataset.d+"T00:00");tab="hoy";window.scrollTo(0,0)}
+  else if(a==="bm")bm=b.dataset.m;
+  else if(a==="bsave"){const w=num($("bw").value),f=num($("bf").value);if(w||f){S.body[bd]={w:w||"",f:f||""};save()}}
+  else if(a==="bdel"){delete S.body[b.dataset.d];save()}
+  else if(a==="expplan"||a==="expall"){const o={v:2,plan:S.plan,cfg:S.cfg,habitList:S.habitList};if(a==="expall"){o.logs=S.logs;o.habits=S.habits;o.alerts=S.alerts;o.body=S.body}io=JSON.stringify(o,null,1);pend=false;msg="Listo: usa Copiar para llevarte el texto."}
+  else if(a==="copy"){const ta=$("io");ta.select();try{navigator.clipboard.writeText(ta.value)}catch(e){try{document.execCommand("copy")}catch(_){}}msg="Copiado (si tu navegador lo permite)."}
+  else if(a==="imp"){msg=doImport()}
+  else if(a==="addhab"){const v=$("nh").value.trim();if(v){S.habitList.push(v);save()}}
+  else if(a==="delhab"){S.habitList.splice(+b.dataset.i,1);save()}
+  else if(a==="addex"){addEx(+b.dataset.d);return}
+  else if(a==="delex"){const d=S.plan[+b.dataset.d];d.ex=d.ex.filter(z=>z.id!==b.dataset.e);save()}
+  render();
+});
+
+const EF={exname:"name",tgt:"tgt",type:"type",enote:"note"};
+document.addEventListener("input",ev=>{
+  const t=ev.target,f=t.dataset.f;if(!f)return;
+  if(f==="reps"||f==="kg"){
+    const l=(S.logs[dstr(cur)]||{})[t.dataset.e];
+    if(l&&l.sets[+t.dataset.i]){l.sets[+t.dataset.i][f]=t.value;save()}
+  }else if(f==="io"){io=t.value;pend=false}else if(f==="cfgrest"){S.cfg.rest=num(t.value)||60;save()}else if(f==="title"){S.plan[+t.dataset.d].title=t.value;save()}
+  else if(f==="dnote"){S.plan[+t.dataset.d].note=t.value;save()}
+  else if(EF[f]){const x=S.plan[+t.dataset.d].ex.find(z=>z.id===t.dataset.e);if(x){x[EF[f]]=t.value;save()}}
+});
+document.addEventListener("change",ev=>{
+  const t=ev.target,f=t.dataset.f,ds=dstr(cur);
+  if(f==="sel"){sel=t.value;render()}
+  else if(f==="cfgpain"){S.cfg.pain=t.checked;save()}
+  else if(f==="cfgauto"){S.cfg.auto=t.checked;save()}
+  else if(f==="bdt"){bd=t.value||bd;render()}
+  else if(f==="hab"){const a=S.habits[ds]=S.habits[ds]||[],i=+t.dataset.i;const k=a.indexOf(i);if(t.checked&&k<0)a.push(i);if(!t.checked&&k>=0)a.splice(k,1);if(!a.length)delete S.habits[ds];save()}
+  else if(f==="alert"){if(t.checked)S.alerts[ds]=true;else delete S.alerts[ds];save()}
+});
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="Enter"&&ev.target.classList.contains("newex"))addEx(+ev.target.dataset.d);
+});
+render();
+</script>
+</body>
+</html>
